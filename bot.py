@@ -170,8 +170,26 @@ async def unknown(message: types.Message):
     await message.answer("Please send a valid link (starting with http)")
 
 # ================== START ==================
+from aiohttp import web
+
+async def health_check(request):
+    return web.Response(text="Bot is running")
+
 async def main():
     print("Bot started...")
+
+    # Petit serveur web pour Render
+    app = web.Application()
+    app.router.add_get("/", health_check)
+    runner = web.AppRunner(app)
+    await runner.setup()
+
+    port = int(os.getenv("PORT", 8080))
+    site = web.TCPSite(runner, "0.0.0.0", port)
+    await site.start()
+    print(f"Health check running on port {port}")
+
+    # Lancer le bot
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
