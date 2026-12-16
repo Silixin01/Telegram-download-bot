@@ -48,7 +48,7 @@ def get_ydl_opts(quality: str):
             }],
             'quiet': True,
             'noplaylist': True,
-            'cookiefile': '/etc/secrets/cookies.txt',   # ← ici
+            **({'cookiefile': COOKIE_FILE} if COOKIE_FILE else {}),
         }
     elif quality == "360":
         format_str = 'best[height<=360]/best'
@@ -63,7 +63,7 @@ def get_ydl_opts(quality: str):
         'quiet': True,
         'noplaylist': True,
         'merge_output_format': 'mp4',
-        'cookiefile': '/etc/secrets/cookies.txt',       # ← et ici aussi
+        **({'cookiefile': COOKIE_FILE} if COOKIE_FILE else {}),
     }
 
 # ================== COMMANDS ==================
