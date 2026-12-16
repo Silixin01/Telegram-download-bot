@@ -8,7 +8,7 @@ from aiogram.types import FSInputFile, InlineKeyboardMarkup, InlineKeyboardButto
 from yt_dlp import YoutubeDL
 
 # ================== CONFIGURATION ==================
-TOKEN = "9264146370:AAGZpCYW5OJggTjZ5ebWkzXipe0CTc-qGTo"  # ← Remplace par ton vrai token
+TOKEN = os.getenv("BOT_TOKEN")  # ← Remplace par ton vrai token
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
