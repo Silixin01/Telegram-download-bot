@@ -94,8 +94,10 @@ async def receive_link(message: types.Message):
 
     try:
         ydl_opts = {
-            'quiet': True,
-            'noplaylist': True,
+    'quiet': True,
+    'noplaylist': True,
+    **({'cookiefile': COOKIE_FILE} if COOKIE_FILE else {}),
+}
         }
         with YoutubeDL(ydl_opts) as ydl:
             info = ydl.extract_info(url, download=False)
