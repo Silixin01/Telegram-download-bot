@@ -25,6 +25,15 @@ os.makedirs(DOWNLOAD_DIR, exist_ok=True)
 temp_links = {}
 
 logging.basicConfig(level=logging.INFO)
+COOKIE_SOURCE = "/etc/secrets/cookies.txt"
+COOKIE_FILE = "/tmp/cookies.txt"
+
+if os.path.isfile(COOKIE_SOURCE):
+    shutil.copyfile(COOKIE_SOURCE, COOKIE_FILE)
+    logging.info("Cookies copied to writable storage.")
+else:
+    COOKIE_FILE = None
+    logging.warning("Cookies file not found on Render.")
 
 # ================== DOWNLOAD OPTIONS ==================
 def get_ydl_opts(quality: str):
