@@ -8,7 +8,11 @@ from aiogram.types import FSInputFile, InlineKeyboardMarkup, InlineKeyboardButto
 from yt_dlp import YoutubeDL
 
 # ================== CONFIGURATION ==================
-TOKEN = os.getenv("BOT_TOKEN")  # ← Remplace par ton vrai token
+TOKEN = os.getenv("BOT_TOKEN")
+
+if not TOKEN:
+    print("Error: BOT_TOKEN is not set")
+    exit()
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
