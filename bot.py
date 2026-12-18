@@ -155,19 +155,20 @@ async def process_download(callback: types.CallbackQuery):
         # On supprime le lien temporaire
         temp_links.pop(link_id, None)
 
-    
-except Exception as e:
-    error = str(e)
+    except Exception as e:
+        error = str(e)
+        logging.exception("Download failed")
 
-    if "429" in error or "Too Many Requests" in error:
-        await status_msg.edit_text(
-            "⚠️ YouTube limite temporairement les demandes.\n"
-            "Réessaie plus tard."
-        )
-    else:
-        await status_msg.edit_text(
-            f"❌ Download error:\n{error[:300]}"
-        )
+        if "429" in error or "Too Many Requests" in error:
+            await status_msg.edit_text(
+                "⚠️ YouTube limite temporairement les demandes.\n"
+                "Réessaie plus tard."
+            )
+        else:
+            await status_msg.edit_text(
+                f"❌ Download error:\n{error[:300]}"
+            )
+
 
 
 # ================== UNKNOWN ==================
