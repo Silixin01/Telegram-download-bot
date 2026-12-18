@@ -1,5 +1,4 @@
 aiogram==3.13.1
---pre
 yt-dlp[default]
 pydantic==2.9.2
 aiohttp
