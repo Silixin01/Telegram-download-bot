@@ -155,7 +155,8 @@ async def process_download(callback: types.CallbackQuery):
         # On supprime le lien temporaire
         temp_links.pop(link_id, None)
 
-    except Exception as e:
+    
+except Exception as e:
     error = str(e)
 
     if "429" in error or "Too Many Requests" in error:
@@ -168,12 +169,6 @@ async def process_download(callback: types.CallbackQuery):
             f"❌ Download error:\n{error[:300]}"
         )
 
-    finally:
-        try:
-            if 'filename' in locals() and os.path.exists(filename):
-                os.remove(filename)
-        except:
-            pass
 
 # ================== UNKNOWN ==================
 @dp.message()
