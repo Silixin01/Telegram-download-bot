@@ -156,7 +156,17 @@ async def process_download(callback: types.CallbackQuery):
         temp_links.pop(link_id, None)
 
     except Exception as e:
-        await status_msg.edit_text(f"❌ Download error:\n{str(e)[:300]}")
+    error = str(e)
+
+    if "429" in error or "Too Many Requests" in error:
+        await status_msg.edit_text(
+            "⚠️ YouTube limite temporairement les demandes.\n"
+            "Réessaie plus tard."
+        )
+    else:
+        await status_msg.edit_text(
+            f"❌ Download error:\n{error[:300]}"
+        )
 
     finally:
         try:
