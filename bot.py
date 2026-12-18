@@ -87,43 +87,31 @@ async def cmd_help(message: types.Message):
     )
 
 # ================== RECEIVE LINK ==================
+
 @dp.message(F.text.startswith("http"))
 async def receive_link(message: types.Message):
     url = message.text.strip()
-    status = await message.answer("🔍 Getting video info...")
 
-    try:
-        ydl_opts = {
-    'quiet': True,
-    'noplaylist': True,
-    **({'cookiefile': COOKIE_FILE} if COOKIE_FILE else {}),
-        }
-        with YoutubeDL(ydl_opts) as ydl:
-            info = ydl.extract_info(url, download=False)
-            title = info.get('title', 'Unknown title')[:60]
+    link_id = str(uuid.uuid4())[:8]
+    temp_links[link_id] = url
 
-        # On crée un ID court pour ce lien
-        link_id = str(uuid.uuid4())[:8]
-        temp_links[link_id] = url
+    keyboard = InlineKeyboardMarkup(inline_keyboard=[
+        [
+            InlineKeyboardButton(text="360p", callback_data=f"360|{link_id}"),
+            InlineKeyboardButton(text="720p", callback_data=f"720|{link_id}"),
+        ],
+        [
+            InlineKeyboardButton(text="Best quality", callback_data=f"best|{link_id}"),
+            InlineKeyboardButton(text="🎵 Audio", callback_data=f"audio|{link_id}"),
+        ]
+    ])
 
-        keyboard = InlineKeyboardMarkup(inline_keyboard=[
-            [
-                InlineKeyboardButton(text="360p", callback_data=f"360|{link_id}"),
-                InlineKeyboardButton(text="720p", callback_data=f"720|{link_id}"),
-            ],
-            [
-                InlineKeyboardButton(text="Best quality", callback_data=f"best|{link_id}"),
-                InlineKeyboardButton(text="🎵 Audio", callback_data=f"audio|{link_id}"),
-            ]
-        ])
+    await message.answer(
+        "🔗 Link received!\n\n"
+        "Choose your download quality:",
+        reply_markup=keyboard
+    )
 
-        await status.edit_text(
-    f"🎬 {title}\n\nChoose quality:",
-    reply_markup=keyboard
-)
-
-    except Exception as e:
-        await status.edit_text(f"❌ Error getting info:\n{str(e)[:200]}")
 
 # ================== PROCESS DOWNLOAD ==================
 @dp.callback_query(F.data.startswith(("360|", "720|", "best|", "audio|")))
